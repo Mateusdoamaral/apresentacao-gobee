@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoBee: Análise Estratégica e Oportunidades</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flow-step {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            min-height: 100px;
+            flex-grow: 1;
+        }
+        .flow-connector {
+            flex-grow: 1;
+            height: 2px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="bg-[#073B4C] text-white text-center py-12 px-4">
+        <h1 class="text-4xl md:text-5xl font-bold mb-2">Análise Estratégica GoBee</h1>
+        <p class="text-lg md:text-xl text-[#FFD166]">Uma visão completa sobre os desafios e oportunidades de crescimento.</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <section id="publico" class="mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-[#118AB2] mb-4">Quem é a GoBee?</h2>
+                <p class="mb-6 text-gray-600">A GoBee se posiciona como uma especialista de nicho, focada em atender empreendedoras do setor de moda e negócios digitais em estruturação. O relacionamento próximo com os clientes é a base da sua estratégia de captação, que se concentra em networking e indicações diretas.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2 text-center text-gray-700">Composição do Público-Alvo</h3>
+                        <p class="text-center text-gray-500 mb-4">A maioria do público é composta por donas de lojas físicas, complementada por empreendedores digitais que buscam estruturar suas marcas online.</p>
+                        <div class="chart-container h-64 md:h-80">
+                            <canvas id="audienceChart"></canvas>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-gray-700">Estratégia de Atendimento</h3>
+                        <div class="space-y-4">
+                            <div class="bg-blue-50 p-4 rounded-lg flex items-center">
+                                <span class="text-3xl mr-4">🤝</span>
+                                <div>
+                                    <h4 class="font-bold text-[#118AB2]">Relacionamento Próximo</h4>
+                                    <p class="text-sm text-gray-600">Contato direto e personalizado é a principal fortaleza da empresa.</p>
+                                </div>
+                            </div>
+                            <div class="bg-yellow-50 p-4 rounded-lg flex items-center">
+                                <span class="text-3xl mr-4">📈</span>
+                                <div>
+                                    <h4 class="font-bold text-[#FFD166]">Fidelização Orgânica</h4>
+                                    <p class="text-sm text-gray-600">A satisfação gera indicações, mas ainda sem uma estratégia formalizada.</p>
+                                </div>
+                            </div>
+                             <div class="bg-green-50 p-4 rounded-lg flex items-center">
+                                <span class="text-3xl mr-4">🏢</span>
+                                <div>
+                                    <h4 class="font-bold text-[#06D6A0]">Operação Híbrida</h4>
+                                    <p class="text-sm text-gray-600">Um modelo flexível que combina trabalho remoto e presencial.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="operacao" class="mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-[#06D6A0] mb-4">O Coração da Operação</h2>
+                <p class="mb-6 text-gray-600">A eficiência da GoBee é sustentada por uma combinação de ferramentas tecnológicas centralizadas e canais de marketing direto. O ERP Odoo integra as principais funções do negócio, enquanto a comunicação se concentra em plataformas de alto engajamento.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2 text-center text-gray-700">Principais Canais de Marketing</h3>
+                        <p class="text-center text-gray-500 mb-4">A estratégia de comunicação é focada em canais que permitem interação direta e construção de comunidade, embora a mensuração de resultados ainda seja um desafio.</p>
+                        <div class="chart-container h-80">
+                            <canvas id="marketingChannelsChart"></canvas>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4 text-center text-gray-700">Ecossistema Tecnológico</h3>
+                         <p class="text-center text-gray-500 mb-4">A GoBee utiliza o Odoo como sistema nervoso central, integrando diversas áreas vitais da empresa para otimizar a gestão.</p>
+                        <div class="bg-gray-50 p-6 rounded-lg">
+                            <div class="text-center mb-4">
+                                <div class="inline-block bg-[#118AB2] text-white font-bold p-3 rounded-lg">ERP Odoo</div>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-center">
+                                <div class="bg-white p-3 rounded shadow-sm">CRM</div>
+                                <div class="bg-white p-3 rounded shadow-sm">Financeiro</div>
+                                <div class="bg-white p-3 rounded shadow-sm">Marketing</div>
+                                <div class="bg-white p-3 rounded shadow-sm">Projetos</div>
+                                <div class="bg-white p-3 rounded shadow-sm">Contratos</div>
+                                <div class="bg-white p-3 rounded shadow-sm">Site</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="desafios" class="mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-[#FF6B6B] mb-4">Desafios Chave de Gestão</h2>
+                <p class="mb-6 text-gray-600">Apesar dos pontos fortes, a GoBee enfrenta desafios internos significativos que impactam sua produtividade e escalabilidade. A centralização de funções e a falta de processos claros são os pontos mais críticos que precisam de atenção para o crescimento sustentável.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="order-2 md:order-1">
+                        <h3 class="text-xl font-semibold mb-2 text-center text-gray-700">Áreas Críticas de Gestão</h3>
+                        <p class="text-center text-gray-500 mb-4">O gráfico de radar destaca a alta dependência do fundador e as lacunas no planejamento financeiro como as maiores preocupações atuais.</p>
+                        <div class="chart-container h-80">
+                            <canvas id="managementChallengesChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <h3 class="text-xl font-semibold mb-4 text-gray-700">Pontos de Atenção</h3>
+                        <ul class="space-y-3 list-inside list-disc text-gray-600">
+                            <li><span class="font-bold">Centralização no Fundador:</span> Dificulta a delegação e sobrecarrega a tomada de decisão.</li>
+                            <li><span class="font-bold">Operação Terceirizada:</span> Causa perda de produtividade e necessidade de retrabalho.</li>
+                            <li><span class="font-bold">Clareza de Papéis:</span> A falta de definição de responsabilidades gera ineficiência.</li>
+                            <li><span class="font-bold">Planejamento Financeiro:</span> Necessidade de maior estruturação orçamentária e controle de caixa.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="barreiras" class="mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                 <h2 class="text-2xl md:text-3xl font-bold text-[#FFD166] mb-4">Barreiras para o Crescimento</h2>
+                <p class="mb-6 text-gray-600">O caminho para a expansão da GoBee é marcado por obstáculos tanto internos quanto externos. Lidar com a concorrência e o mercado saturado é tão crucial quanto resolver as limitações internas de equipe e recursos.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-red-50 p-6 rounded-lg border-l-4 border-[#FF6B6B]">
+                        <h3 class="text-xl font-bold mb-3 flex items-center text-[#FF6B6B]">🌍 Barreiras Externas</h3>
+                        <ul class="space-y-2 list-inside">
+                            <li><span class="font-semibold">Concorrência Forte:</span> Soluções mais baratas e acessíveis no mercado.</li>
+                            <li><span class="font-semibold">Verba Limitada:</span> Dificuldade para competir em escala em marketing e publicidade.</li>
+                            <li><span class="font-semibold">Mercado Saturado:</span> Grande número de players disputando o mesmo público.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-yellow-50 p-6 rounded-lg border-l-4 border-[#FFD166]">
+                        <h3 class="text-xl font-bold mb-3 flex items-center text-[#FFD166]">🏢 Barreiras Internas</h3>
+                         <ul class="space-y-2 list-inside">
+                            <li><span class="font-semibold">Equipe Enxuta:</span> Capacidade operacional limitada para absorver mais demanda.</li>
+                            <li><span class="font-semibold">Dependência do Fundador:</span> Decisões estratégicas e operacionais centralizadas.</li>
+                            <li><span class="font-semibold">Recursos Financeiros:</span> Capital restrito para investimentos em inovação e equipe.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="futuro">
+             <div class="bg-white rounded-lg shadow-md p-6 md:p-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-center text-[#073B4C] mb-4">Rumo ao Futuro com o CESUTECH</h2>
+                <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">A parceria com o CESUTECH visa transformar os desafios em oportunidades, trazendo profissionalismo, inovação e um plano de negócios robusto para impulsionar a GoBee para o próximo nível de crescimento.</p>
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4">
+                    <div class="flow-step bg-[#118AB2] text-white">Remodelagem do Plano de Negócio</div>
+                    <div class="flow-connector bg-[#FFD166] h-1 md:h-auto md:w-16"></div>
+                    <div class="flow-step bg-[#06D6A0] text-white">Diagnóstico e Profissionalização da Gestão</div>
+                     <div class="flow-connector bg-[#FFD166] h-1 md:h-auto md:w-16"></div>
+                    <div class="flow-step bg-[#FF6B6B] text-white">Otimização de Processos e Finanças</div>
+                     <div class="flow-connector bg-[#FFD166] h-1 md:h-auto md:w-16"></div>
+                    <div class="flow-step bg-[#073B4C] text-white">Inovação e Fortalecimento Digital</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center py-6 bg-gray-800 text-white mt-12">
+        <p>&copy; 2025 Análise Estratégica GoBee. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const wrapLabel = (label, maxLength = 16) => {
+                if (label.length <= maxLength) {
+                    return label;
+                }
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + ' ' + word).trim().length > maxLength) {
+                        lines.push(currentLine.trim());
+                        currentLine = word;
+                    } else {
+                        currentLine = (currentLine + ' ' + word).trim();
+                    }
+                });
+                if (currentLine) {
+                    lines.push(currentLine.trim());
+                }
+                return lines;
+            };
+            
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+            
+            const defaultPlugins = {
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                },
+                legend: {
+                    position: 'bottom',
+                },
+            };
+
+            const audienceCtx = document.getElementById('audienceChart').getContext('2d');
+            new Chart(audienceCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Donas de Lojas Físicas (Moda)', 'Pequenos Empreendedores Digitais'],
+                    datasets: [{
+                        label: 'Público-Alvo',
+                        data: [65, 35],
+                        backgroundColor: ['#118AB2', '#06D6A0'],
+                        borderColor: '#ffffff',
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: defaultPlugins,
+                    cutout: '60%'
+                }
+            });
+
+            const marketingChannelsCtx = document.getElementById('marketingChannelsChart').getContext('2d');
+            new Chart(marketingChannelsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Instagram', 'WhatsApp', 'E-mail Marketing', 'Networking e Indicações'],
+                    datasets: [{
+                        label: 'Impacto do Canal',
+                        data: [8, 9, 6, 10],
+                        backgroundColor: ['#FF6B6B', '#06D6A0', '#FFD166', '#118AB2'],
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                title: tooltipTitleCallback
+                            }
+                        },
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            const managementChallengesCtx = document.getElementById('managementChallengesChart').getContext('2d');
+            new Chart(managementChallengesCtx, {
+                type: 'radar',
+                data: {
+                    labels: [
+                        wrapLabel('Centralização no Fundador'), 
+                        wrapLabel('Produtividade (Terceirização)'), 
+                        wrapLabel('Planejamento Financeiro'), 
+                        wrapLabel('Clareza de Papéis'), 
+                        wrapLabel('Delegação de Tarefas')
+                    ],
+                    datasets: [{
+                        label: 'Nível do Desafio (1-10)',
+                        data: [9, 7, 8, 8, 8],
+                        backgroundColor: 'rgba(255, 107, 107, 0.2)',
+                        borderColor: '#FF6B6B',
+                        pointBackgroundColor: '#FF6B6B',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#FF6B6B'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: defaultPlugins,
+                    scales: {
+                        r: {
+                            angleLines: {
+                                color: '#e2e8f0'
+                            },
+                            grid: {
+                                color: '#e2e8f0'
+                            },
+                            pointLabels: {
+                                font: {
+                                    size: 11
+                                }
+                            },
+                            ticks: {
+                                beginAtZero: true,
+                                max: 10,
+                                stepSize: 1,
+                                backdropColor: 'rgba(0,0,0,0)'
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
